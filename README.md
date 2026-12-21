@@ -183,20 +183,30 @@ logs/parkour_rsl_rl/parkour_aliengo_dreamwaq/<YYYY-MM-DD_HH-MM-SS>[_run_name]/
 tensorboard --logdir logs/parkour_rsl_rl
 ```
 
-续训示例：
+续训示例（`<RUN_DIR>` 指你自己训练产生的日志目录，见上方路径规则）：
 
 ```bash
 python scripts/rsl_rl/train_parkour.py --task dreamwaq --num_envs 4096 --headless \
-  --resume --checkpoint logs/parkour_rsl_rl/parkour_aliengo_dreamwaq/2026-12-11_00-17-54/model_3000.pt
+  --resume --checkpoint logs/parkour_rsl_rl/parkour_aliengo_dreamwaq/<RUN_DIR>/model_3000.pt
 ```
 
+> 仓库不附带任何预训练模型（`logs/` 不入库），刚 `git clone` 下来时没有可用 checkpoint，
+> 需要先按上面的命令训练并产生 `model_*.pt`，之后才能续训或回放。
+
 ## Play 可视化回放
+
+先训练出 checkpoint 再回放（`<RUN_DIR>` 换成自己的目录名）：
+
+```bash
+# 训练完成后可用下面的命令找到最新 checkpoint
+ls -t logs/parkour_rsl_rl/parkour_aliengo_dreamwaq/*/model_*.pt | head -1
+```
 
 带窗口可视化（默认不 headless 就会弹出 Isaac Sim 窗口）：
 
 ```bash
 python scripts/rsl_rl/play_parkour.py --task dreamwaq \
-  --checkpoint logs/parkour_rsl_rl/parkour_aliengo_dreamwaq/2026-12-11_00-17-54/model_3000.pt \
+  --checkpoint logs/parkour_rsl_rl/parkour_aliengo_dreamwaq/<RUN_DIR>/model_3000.pt \
   --num_envs 4
 ```
 
@@ -204,7 +214,7 @@ python scripts/rsl_rl/play_parkour.py --task dreamwaq \
 
 ```bash
 python scripts/rsl_rl/play_parkour.py --task dreamwaq \
-  --checkpoint <model_*.pt> --num_envs 4 --headless --rendering_mode performance
+  --checkpoint <你的 model_*.pt 绝对或相对路径> --num_envs 4 --headless --rendering_mode performance
 ```
 
 常用参数：
