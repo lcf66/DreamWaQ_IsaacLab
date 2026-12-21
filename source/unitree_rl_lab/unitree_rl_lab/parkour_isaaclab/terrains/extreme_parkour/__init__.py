@@ -1,0 +1,10 @@
+from .extreme_parkour_terrains_cfg import (
+ExtremeParkourRoughTerrainCfg,
+ExtremeParkourGapTerrainCfg,
+ExtremeParkourHurdleTerrainCfg,
+ExtremeParkourStepTerrainCfg,
+StepTerrainCfg,
+Step2TerrainCfg,
+ExtremeParkourTerrainCfg,
+ExtremeParkourDemoTerrainCfg
+)
